@@ -1,1 +1,12 @@
-# TODO: Configure GitHub Actions workflow for headless SimGate CI safety exam
+name: SimGate CI
+
+on:
+  workflow_dispatch:
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Placeholder
+        run: echo "TODO: Configure headless SimGate CI safety exam"
+
