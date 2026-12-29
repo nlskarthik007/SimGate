@@ -1,1 +1,19 @@
-# TODO: Add docker-compose configuration for SimGate services
+services:
+  sim:
+    build: .
+    container_name: simgate_sim
+    volumes:
+      - ./src:/simgate_ws/src
+      - ./scenarios:/simgate_ws/scenarios
+      - ./eval:/simgate_ws/eval
+      - ./results:/simgate_ws/results
+    environment:
+      - ROS_DOMAIN_ID=42
+      - QT_QPA_PLATFORM=offscreen
+      - LIBGL_ALWAYS_SOFTWARE=1
+      - DISPLAY=:99
+    ports:
+      - "8765:8765"
+    tty: true
+    stdin_open: true
+    command: bash

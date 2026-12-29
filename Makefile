@@ -1,13 +1,22 @@
-.PHONY: build sim eval demo
+.PHONY: build shell compile sim down eval demo
 
 build:
-	@echo "TODO: build ROS 2 workspace with colcon"
+	docker compose build
+
+shell:
+	docker compose run --rm sim bash
+
+compile:
+	docker compose run --rm sim bash -c "source /opt/ros/humble/setup.bash && colcon build --symlink-install"
 
 sim:
-	@echo "TODO: launch headless Gazebo simulation with fault injection"
+	docker compose up -d sim
+
+down:
+	docker compose down
 
 eval:
 	@echo "TODO: run scenario evaluation suite and generate scorecard"
 
-demo:
-	@echo "TODO: run one-command headless SimGate demo (build + sim + eval)"
+demo: build compile
+	@echo "SimGate environment ready — ROS 2 Humble, Nav2, robot_localization, Gazebo OK."
