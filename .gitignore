@@ -1,0 +1,39 @@
+# ROS 2 / colcon
+build/
+install/
+log/
+.colcon/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+# rosbag2 recordings
+*.db3
+*.db3-wal
+*.db3-shm
+*.mcap
+rosbag2_*/
+
+# Docker artifacts
+*.tar
+.docker/
+docker-override.yml
+compose.override.yml
+
+# Evaluation outputs (keep directory tracked via .gitkeep)
+results/*
+!results/.gitkeep
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+*~
