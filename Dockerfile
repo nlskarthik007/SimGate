@@ -17,9 +17,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     xvfb \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Python analysis & evaluation dependencies
+# Install Python analysis & evaluation dependencies (pin numpy<2 for Ubuntu 22.04 / ROS 2 Humble compatibility)
 RUN pip3 install --no-cache-dir \
-    numpy \
+    "numpy<2" \
     pyyaml \
     pandas \
     matplotlib \
